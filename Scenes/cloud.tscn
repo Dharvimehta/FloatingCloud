@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cb1dhgpyrm38n"]
+
+[ext_resource type="Script" uid="uid://bdm8owivngon6" path="res://Scripts/cloud.gd" id="1_sm7h7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lfkbx"]
+
+[node name="Cloud" type="RigidBody2D" unique_id=380873798]
+physics_material_override = SubResource("PhysicsMaterial_lfkbx")
+gravity_scale = -3.597
+script = ExtResource("1_sm7h7")
