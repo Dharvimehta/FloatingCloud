@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://dn4d4tt61wwcn"]
 
 [ext_resource type="Script" uid="uid://3jm4usgqhgri" path="res://Scripts/game.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cjochj8411y7a" path="res://Scenes/background.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://cb1dhgpyrm38n" path="res://Scenes/cloud.tscn" id="3_wrm1d"]
+[ext_resource type="PackedScene" uid="uid://b8cohgsuetpe7" path="res://Scenes/badcloud.tscn" id="4_3dryh"]
 
 [node name="Game" type="Node2D" unique_id=1909593046]
 script = ExtResource("1_ebmjs")
+
+[node name="Background" parent="." unique_id=789142602 instance=ExtResource("2_qxrlw")]
+
+[node name="Cloud" parent="." unique_id=380873798 instance=ExtResource("3_wrm1d")]
+position = Vector2(148, 665)
+
+[node name="badcloud" parent="." unique_id=1561590381 instance=ExtResource("4_3dryh")]
+position = Vector2(181, 799)

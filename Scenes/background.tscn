@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cjochj8411y7a"]
+
+[ext_resource type="Script" uid="uid://tis067gyme2j" path="res://Scripts/background.gd" id="1_sn1xx"]
+[ext_resource type="Texture2D" uid="uid://dacuw5gpdn1xq" path="res://Assets/phototune.ai_1798368391.png" id="2_pojwb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfkbx"]
+size = Vector2(534.08484, 3.8003235)
+
+[sub_resource type="Animation" id="Animation_pojwb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1056, 670)]
+}
+
+[sub_resource type="Animation" id="Animation_4aqey"]
+resource_name = "scrolling"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(945, 670), Vector2(-108, 670)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xgxeb"]
+_data = {
+&"RESET": SubResource("Animation_pojwb"),
+&"scrolling": SubResource("Animation_4aqey")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aui74"]
+size = Vector2(755.75, 9.5)
+
+[node name="Background" type="StaticBody2D" unique_id=789142602]
+script = ExtResource("1_sn1xx")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1786873750]
+position = Vector2(1056, 670)
+scale = Vector2(1.414434, 2.096875)
+texture = ExtResource("2_pojwb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=677245272]
+position = Vector2(378.2861, 1336.9844)
+scale = Vector2(1.414434, 2.096875)
+shape = SubResource("RectangleShape2D_lfkbx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1226523474]
+libraries/ = SubResource("AnimationLibrary_xgxeb")
+autoplay = &"scrolling"
+
+[node name="killzone" type="Area2D" parent="." unique_id=5539865]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="killzone" unique_id=1844990139]
+position = Vector2(378.125, 25)
+shape = SubResource("RectangleShape2D_aui74")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="killzone" unique_id=2035541452]
+position = Vector2(378.25, 1323.75)
+shape = SubResource("RectangleShape2D_aui74")
+
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]

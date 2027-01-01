@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b8cohgsuetpe7"]
+
+[ext_resource type="Texture2D" uid="uid://n37g4u4hb4wc" path="res://Assets/211634.png" id="1_awxaf"]
+
+[node name="badcloud" type="Node2D" unique_id=1561590381]
+
+[node name="211634" type="Sprite2D" parent="." unique_id=131929236]
+position = Vector2(0, -1.9073486e-06)
+scale = Vector2(0.17239685, 0.1651885)
+texture = ExtResource("1_awxaf")

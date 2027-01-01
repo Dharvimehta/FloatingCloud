@@ -1,10 +1,116 @@
 [gd_scene format=3 uid="uid://cb1dhgpyrm38n"]
 
 [ext_resource type="Script" uid="uid://bdm8owivngon6" path="res://Scripts/cloud.gd" id="1_sm7h7"]
+[ext_resource type="Texture2D" uid="uid://ckhgmc5lamomc" path="res://Assets/211608.png" id="2_8hs1w"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lfkbx"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_77to7"]
+radius = 228.0
+height = 688.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lfkbx"]
+radius = 232.0
+height = 472.0
+
+[sub_resource type="Animation" id="Animation_8hs1w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, -151)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_uourm"]
+resource_name = "fly"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(14, -241), Vector2(48.000008, -241.00002), Vector2(14, -241)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.21118484, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u17if"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(14, -241), Vector2(14, -203), Vector2(14, -241)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uourm"]
+_data = {
+&"RESET": SubResource("Animation_8hs1w"),
+&"fly": SubResource("Animation_uourm"),
+&"idle": SubResource("Animation_u17if")
+}
+
 [node name="Cloud" type="RigidBody2D" unique_id=380873798]
 physics_material_override = SubResource("PhysicsMaterial_lfkbx")
-gravity_scale = -3.597
+gravity_scale = 0.0
 script = ExtResource("1_sm7h7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1674387364]
+position = Vector2(10, -151)
+scale = Vector2(0.15, 0.155)
+texture = ExtResource("2_8hs1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245842126]
+position = Vector2(0, -55)
+scale = Vector2(0.15, 0.15)
+shape = SubResource("CapsuleShape2D_77to7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1980277779]
+position = Vector2(-26, -174)
+scale = Vector2(0.15, 0.15)
+shape = SubResource("CapsuleShape2D_lfkbx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=298596783]
+libraries/ = SubResource("AnimationLibrary_uourm")
+autoplay = &"idle"
